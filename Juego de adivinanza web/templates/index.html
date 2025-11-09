@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Adivinanza</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🎲 Juego de Adivinanza</h1>
+
+    <form method="POST">
+        <label for="difficulty">Elegir dificultad:</label>
+        <select name="difficulty" onchange="this.form.submit()">
+            <option value="Fácil" {% if difficulty == 'Fácil' %}selected{% endif %}>Fácil</option>
+            <option value="Medio" {% if difficulty == 'Medio' %}selected{% endif %}>Medio</option>
+            <option value="Difícil" {% if difficulty == 'Difícil' %}selected{% endif %}>Difícil</option>
+        </select>
+    </form>
+
+    <p>Intentos restantes: {{ attempts_left }}</p>
+
+    <form method="POST">
+        <input type="number" name="guess" placeholder="Escribe tu número" required>
+        <button type="submit">¡Adivinar!</button>
+    </form>
+
+    <p>{{ message }}</p>
+</body>
+</html>
